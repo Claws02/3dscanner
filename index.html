@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="3D Scan" />
+  <meta name="theme-color" content="#0f0f12" />
+  <title>3D Object Scanner</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="dot"></span>
+        <h1>3D Object Scanner</h1>
+      </div>
+      <button id="settingsToggle" class="icon-btn" aria-label="Settings">⚙️</button>
+    </header>
+
+    <!-- Collapsible Settings Drawer -->
+    <section id="settingsPanel" class="card hidden">
+      <div class="field">
+        <label for="adapterSelect">Reconstruction Engine</label>
+        <select id="adapterSelect">
+          <option value="demo">Demo Mode (Offline Test)</option>
+          <option value="custom">Custom Server / Google Colab</option>
+          <option value="kiri">Kiri Engine API (Video)</option>
+          <option value="tripo">Tripo3D API (Single Photo)</option>
+        </select>
+      </div>
+
+      <div class="field" id="endpointGroup">
+        <label for="endpointInput">Backend URL</label>
+        <input id="endpointInput" type="url" placeholder="https://xxxx.trycloudflare.com/reconstruct" autocomplete="off" />
+      </div>
+
+      <div class="field" id="apiKeyGroup">
+        <label for="apiKeyInput">API Key (Saved Locally Only)</label>
+        <input id="apiKeyInput" type="password" placeholder="Optional Bearer token / API key" autocomplete="off" />
+      </div>
+
+      <div class="field">
+        <div class="field-row">
+          <label for="frameCountInput">Target Frames (Sharpest Kept)</label>
+          <span id="frameCountVal">40</span>
+        </div>
+        <input id="frameCountInput" type="range" min="20" max="80" step="5" value="40" />
+      </div>
+    </section>
+
+    <!-- 3D Viewer -->
+    <section class="viewer-card">
+      <div id="viewer"></div>
+      <div class="viewer-overlay-top">
+        <span id="meshStats" class="badge">No model loaded</span>
+      </div>
+      <div class="viewer-overlay-bottom">
+        <button id="wireframeBtn" class="chip-btn" disabled>Wireframe</button>
+        <button id="resetCamBtn" class="chip-btn" disabled>Reset View</button>
+      </div>
+    </section>
+
+    <!-- Status & Progress -->
+    <section class="status-card">
+      <div class="status-row">
+        <span id="statusText">Select a walk-around video or photo to begin.</span>
+        <span id="stateBadge" class="state-badge">IDLE</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- Primary Controls -->
+    <section class="controls">
+      <label class="file-picker-btn" for="mediaInput">
+        <span id="fileLabel">📹 Choose Video or Photo</span>
+        <input id="mediaInput" type="file" accept="video/*,image/*" />
+      </label>
+
+      <div class="btn-row">
+        <button id="scanBtn" class="primary-btn" disabled>Build 3D Model</button>
+        <button id="cancelBtn" class="danger-btn hidden">Cancel</button>
+      </div>
+
+      <div class="export-grid">
+        <button id="saveUsdzBtn" class="secondary-btn" disabled>Save .USDZ</button>
+        <button id="saveGlbBtn" class="secondary-btn" disabled>Save .GLB</button>
+        <a id="arQuickLookLink" rel="ar" class="secondary-btn ar-link disabled" href="#">
+          <img alt="" style="display:none" />
+          View in AR
+        </a>
+      </div>
+    </section>
+
+    <!-- Saved Scans History -->
+    <section class="card history-card">
+      <div class="field-row">
+        <h2>Saved Scans (On-Device)</h2>
+        <button id="clearHistoryBtn" class="text-btn">Clear</button>
+      </div>
+      <ul id="historyList" class="history-list">
+        <li class="empty-msg">No saved scans yet.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
