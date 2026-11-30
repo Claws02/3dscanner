@@ -256,3 +256,23 @@ button:disabled, .ar-link.disabled {
   border: 1px solid var(--border);
 }
 .empty-msg { font-size: 13px; color: var(--muted); text-align: center; padding: 8px 0; }
+
+.field-group { display: flex; flex-direction: column; gap: 12px; }
+.hint { font-size: 12px; color: var(--muted); margin: 0; }
+.hint.ok { color: #30d158; }
+.hint.err { color: var(--danger); }
+.check-row { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text); }
+.check-row input { width: 20px; height: 20px; accent-color: var(--accent); }
+.status-card.error #statusText { color: var(--danger); }
+.state-badge.error { color: var(--danger); }
+.state-badge.done { color: #30d158; }
+.tips { gap: 6px; padding: 12px 14px; }
+.tips summary { font-size: 14px; font-weight: 600; cursor: pointer; color: var(--text); }
+.tips ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+.ar-link img { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.ar-link { position: relative; }
+.history-thumb { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: var(--surface); flex-shrink: 0; }
+.history-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.history-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 40vw; }
+.mini-btn.danger { color: var(--danger); }
+input[type="text"] { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 15px; }
