@@ -1,0 +1,11 @@
+# On a machine with an NVIDIA GPU + CUDA 12 (e.g. Google Colab T4), replace
+# `pycolmap` with `pycolmap-cuda12` to enable dense reconstruction.
+pycolmap>=4.2
+open3d>=0.19
+trimesh>=4.4
+numpy>=1.26
+scipy>=1.11
+pillow>=10
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9

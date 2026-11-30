@@ -27,30 +27,61 @@
       <div class="field">
         <label for="adapterSelect">Reconstruction Engine</label>
         <select id="adapterSelect">
-          <option value="demo">Demo Mode (Offline Test)</option>
-          <option value="custom">Custom Server / Google Colab</option>
-          <option value="kiri">Kiri Engine API (Video)</option>
-          <option value="tripo">Tripo3D API (Single Photo)</option>
+          <option value="server">My Server / Google Colab (real 3D)</option>
+          <option value="demo">Demo Mode (offline relief, not a real scan)</option>
         </select>
       </div>
 
-      <div class="field" id="endpointGroup">
-        <label for="endpointInput">Backend URL</label>
-        <input id="endpointInput" type="url" placeholder="https://xxxx.trycloudflare.com/reconstruct" autocomplete="off" />
+      <div id="serverFields" class="field-group">
+        <div class="field">
+          <label for="endpointInput">Backend URL</label>
+          <input id="endpointInput" type="url" inputmode="url" placeholder="https://xxxx.trycloudflare.com" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        </div>
+        <div class="field">
+          <label for="apiKeyInput">API Key (saved on this device only)</label>
+          <input id="apiKeyInput" type="password" placeholder="Printed by the Colab notebook" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        </div>
+        <div class="field-row">
+          <button id="testConnBtn" class="mini-btn">Test Connection</button>
+          <span id="connStatus" class="hint"></span>
+        </div>
       </div>
 
-      <div class="field" id="apiKeyGroup">
-        <label for="apiKeyInput">API Key (Saved Locally Only)</label>
-        <input id="apiKeyInput" type="password" placeholder="Optional Bearer token / API key" autocomplete="off" />
+      <div class="field">
+        <label for="qualitySelect">Quality</label>
+        <select id="qualitySelect">
+          <option value="high">High (slower, ~5–15 min on a T4)</option>
+          <option value="fast">Fast (~2–5 min)</option>
+        </select>
       </div>
 
       <div class="field">
         <div class="field-row">
-          <label for="frameCountInput">Target Frames (Sharpest Kept)</label>
+          <label for="frameCountInput">Target Frames from Video (sharpest kept)</label>
           <span id="frameCountVal">40</span>
         </div>
-        <input id="frameCountInput" type="range" min="20" max="80" step="5" value="40" />
+        <input id="frameCountInput" type="range" min="20" max="120" step="5" value="40" />
       </div>
+
+      <div class="field">
+        <label for="maxDimSelect">Frame Resolution</label>
+        <select id="maxDimSelect">
+          <option value="1280">1280 px (smaller upload)</option>
+          <option value="1600" selected>1600 px (recommended)</option>
+          <option value="2048">2048 px (more detail, bigger upload)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <div class="field-row">
+          <label for="sizeInput">Real Object Size (longest side)</label>
+          <span id="sizeVal">30 cm</span>
+        </div>
+        <input id="sizeInput" type="range" min="5" max="200" step="5" value="30" />
+      </div>
+
+      <label class="check-row"><input id="cropInput" type="checkbox" checked /> Crop background around the object</label>
+      <label class="check-row"><input id="groundInput" type="checkbox" checked /> Remove table / floor under the object</label>
     </section>
 
     <!-- 3D Viewer -->
@@ -68,7 +99,7 @@
     <!-- Status & Progress -->
     <section class="status-card">
       <div class="status-row">
-        <span id="statusText">Select a walk-around video or photo to begin.</span>
+        <span id="statusText">Record a slow 360° walk-around video of an object, then choose it below.</span>
         <span id="stateBadge" class="state-badge">IDLE</span>
       </div>
       <div class="progress-track">
@@ -79,8 +110,8 @@
     <!-- Primary Controls -->
     <section class="controls">
       <label class="file-picker-btn" for="mediaInput">
-        <span id="fileLabel">📹 Choose Video or Photo</span>
-        <input id="mediaInput" type="file" accept="video/*,image/*" />
+        <span id="fileLabel">📹 Choose Walk-Around Video or Photos</span>
+        <input id="mediaInput" type="file" accept="video/*,image/*" multiple />
       </label>
 
       <div class="btn-row">
@@ -88,11 +119,22 @@
         <button id="cancelBtn" class="danger-btn hidden">Cancel</button>
       </div>
 
+      <details class="tips card">
+        <summary>Capture tips for good scans</summary>
+        <ul>
+          <li>Walk slowly in a full circle around the object, then a second lap higher up looking down.</li>
+          <li>Keep the whole object in frame and fill most of the screen with it.</li>
+          <li>Even, diffuse light. Avoid shiny, transparent or plain single-colour objects.</li>
+          <li>Put the object on a textured surface (newspaper, patterned cloth) to help tracking.</li>
+          <li>20–60 s video, or 30–80 overlapping photos.</li>
+        </ul>
+      </details>
+
       <div class="export-grid">
         <button id="saveUsdzBtn" class="secondary-btn" disabled>Save .USDZ</button>
         <button id="saveGlbBtn" class="secondary-btn" disabled>Save .GLB</button>
         <a id="arQuickLookLink" rel="ar" class="secondary-btn ar-link disabled" href="#">
-          <img alt="" style="display:none" />
+          <img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1" height="1" />
           View in AR
         </a>
       </div>
@@ -104,6 +146,7 @@
         <h2>Saved Scans (On-Device)</h2>
         <button id="clearHistoryBtn" class="text-btn">Clear</button>
       </div>
+      <p id="storageInfo" class="hint"></p>
       <ul id="historyList" class="history-list">
         <li class="empty-msg">No saved scans yet.</li>
       </ul>
