@@ -2,6 +2,8 @@
 
 Record a walk-around video (or a set of photos) of an object on your iPhone. The app picks the sharpest frames on-device and sends them to your own reconstruction server, which runs on a free Google Colab GPU. You get back a textured 3D model you can view, save as `.GLB` / `.USDZ`, or place in your room with AR Quick Look.
 
+Where things stand and what's next: [`docs/STATUS.md`](docs/STATUS.md). What was done: [`docs/LOG.md`](docs/LOG.md).
+
 No build step, no paid APIs, everything open source.
 
 ## How it works
